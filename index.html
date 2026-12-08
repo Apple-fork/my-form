@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Регистрация</title>
+    <style>body { font-family: sans-serif; max-width: 400px; margin: 50px auto; }</style>
+</head>
+<body>
+    <h1>Регистрация на мероприятие</h1>
+    <form id="myForm">
+        <p>Имя: <input type="text" name="name" required></p>
+        <p>Email: <input type="email" name="email" required></p>
+        <p>Мероприятие: 
+            <select name="event" required>
+                <option value="">Выберите</option>
+                <option value="Хакатон">Хакатон</option>
+                <option value="Воркшоп">Воркшоп</option>
+            </select>
+        </p>
+        <p>Дата рождения: <input type="date" name="birthdate" required></p>
+        <button type="submit">Отправить</button>
+        <p id="status"></p>
+    </form>
+
+    <script>
+        document.getElementById('myForm').addEventListener('submit', async (e) => {
+            e.preventDefault(); // Страница не перезагружается
+            const status = document.getElementById('status');
+            status.textContent = 'Отправка...';
+            
+            // Собираем данные
+            const formData = new FormData(e.target);
+            const data = Object.fromEntries(formData.entries());
+            data.secret = 'super_secret_123'; // Наш пароль
+
+            try {
+                // Отправляем запрос. Сюда нужно вставить твою ссылку!
+                const res = await fetch('https://script.google.com/macros/s/AKfycbxOhynMF0eYRyIxkWF0n7KzR7GHiKL-F0Y-LL8QiA8ysA_2SXWjr1zAU638Kd5yAQK_dw/exec', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'text/plain' }, 
+                    body: JSON.stringify(data)
+                });
+                
+                if (res.ok) {
+                    status.textContent = '✅ Успешно отправлено! Проверьте почту.';
+                    e.target.reset();
+                } else {
+                    status.textContent = '❌ Ошибка на сервере.';
+                }
+            } catch (err) {
+                status.textContent = '❌ Ошибка сети.';
+            }
+        });
+    </script>
+</body>
+</html>
